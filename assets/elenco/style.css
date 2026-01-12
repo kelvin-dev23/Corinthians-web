@@ -1,0 +1,307 @@
+/* =========================================================
+   RESET — remove margens e alinhamentos padrão do navegador
+========================================================= */
+* {
+    margin: 0; /** remove margens padrão **/
+    padding: 0; /** remove espaçamentos padrão **/
+    box-sizing: border-box; /** inclui bordas e espaçamentos na largura e altura dos elementos **/
+}
+
+html, body { 
+    height: 100%; /** garante que o body ocupe toda a altura da tela **/
+}
+
+/* =========================================================
+   VARIÁVEIS — melhor prática para facilitar manutenção
+========================================================= */
+:root { /* variáveis globais de cores e estilos */
+    --text-color: white;
+    --bg-url: url("./assets/img de fundo.png");
+    --stroke-color: rgba(255, 255, 255, 0.6);
+    --surface-color: rgba(255, 255, 255, 0.18);
+    --surface-color-hover: rgba(0, 0, 0, 0.18); /** hover do tema escuro **/
+    --highlight-color: rgba(255, 255, 255, 0.2);
+    --switch-bg-url: url(./assets/moon-stars.svg);
+}
+
+/* Tema claro */
+.light {
+    --text-color: black; 
+    --bg-url: url("./assets/img_light.png");
+    --stroke-color: rgba(0, 0, 0, 0.6);
+    --surface-color: rgba(255, 255, 255, 0.18);
+    --surface-color-hover: rgba(255, 255, 255, 0.28); /** adicionei melhoria: hover mais visível no light **/
+    --highlight-color: rgba(0, 0, 0, 0.2);
+    --switch-bg-url: url(./assets/sun.svg);
+
+} 
+
+/* =========================================================
+   FUNDO DA PÁGINA
+========================================================= */
+body {
+    background: var(--bg-url) center center / cover; /* imagem de fundo cobrindo toda a tela */
+    font-family: "Inter", sans-serif; /* fonte moderna e legível */
+    color: var(--text-color);
+
+    display: flex; /* usa flexbox para centralizar o conteúdo */
+    flex-direction: column;/* organiza os elementos em coluna */
+    align-items: center; /* centraliza horizontalmente */
+    min-height: 100vh; /* melhoria: garante fundo completo em celulares */
+
+}
+
+/* =========================================================
+   CONTAINER PRINCIPAL (centraliza tudo)
+========================================================= */
+#container {
+    width: 100%; 
+    max-width: 420px; /* tamanho ideal de portfólio mobile */
+    display: flex; /* usa flexbox para organizar os elementos */
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* Espaço entre a imagem, o texto e os botões */
+    margin-top: 40px;
+
+}
+
+/* =========================================================
+   FOTO NO CÍRCULO
+========================================================= */
+#box {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%; /* deixa a div em formato circular */
+    overflow: hidden; /* garante que a imagem não ultrapasse os limites do círculo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Borda mais consistente entre temas */
+    border: 2px solid var(--stroke-color);
+}
+
+#box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* garante que a imagem cubra todo o círculo sem distorção */
+}
+
+/* =========================================================
+   BOTÃO DE TROCA DE TEMA
+========================================================= */
+#switch {
+    position: relative; /* permite posicionar o botão sobre o fundo */
+}
+
+/* Botão principal */
+#switch button {
+    width: 32px;
+    height: 32px;
+
+    background: white var(--switch-bg-url) no-repeat center;
+    border: 1px solid var(--stroke-color); /* removi borda duplicada */
+    border-radius: 50%;
+    position: absolute; /* deixa o botão sobre o fundo */
+    z-index: 1; /* garante que o botão fique acima do fundo */
+    transform: translateY(-50%); /* centraliza verticalmente */
+    top: 50%;
+    left: 0;
+    cursor: pointer; /* indica que é clicável */
+    transition: 0.25s ease; /* melhoria: animação suave */
+    animation: 0.4s slide-out forwards; /* melhoria: animação suave ao mudar de tema */
+}
+
+/* Botão no tema claro se move para a direita */
+.light #switch button {
+    animation: 0.4s slide-in forwards; /* melhoria: animação suave ao mudar de tema */
+    
+}
+
+/* Fundo do switch */
+#switch span {
+    display: block;
+    background: var(--stroke-color);
+    width: 64px;
+    height: 24px;
+
+    border: 1px solid var(--surface-color); /* correção: border estava inválido */
+    backdrop-filter: blur(4px); /* melhoria: efeito de desfoque */
+    -webkit-backdrop-filter: blur(4px); /* melhoria: efeito de desfoque para Safari */
+    border-radius: 9999px; /* deixa o fundo arredondado */
+}
+
+/* =========================================================
+   NOME DE USUÁRIO
+========================================================= */
+p {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+/* =========================================================
+   LISTA DE LINKS (botões)
+========================================================= */
+ul {
+    width: 100%;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0;
+}
+
+ul li a {
+    width: 100%;
+    height: 52px;
+    border-radius: 8px;
+
+    border: 1px solid var(--stroke-color);
+    background: var(--surface-color);
+    backdrop-filter: blur(8px);
+
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: all 0.25s ease-in-out; /* melhoria: animação suave */
+}
+
+/* HOVER ANIMADO */
+ul li a:hover { /* efeito ao passar o mouse */
+    background: var(--surface-color-hover);
+    border-color: var(--text-color);
+}
+
+ul li a:active {
+    transform: scale(0.98); /* efeito de clique */
+}
+
+/* =========================================================
+   ÍCONES SOCIAIS
+========================================================= */
+#social-links {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 24px;
+}
+
+#social-links a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: 0.3s ease; /* melhoria: animação mais fluida */
+    padding: 16px;
+}
+
+#social-links a:hover {
+    background: var(--highlight-color);
+    color: var(--text-color);
+    border-radius: 50%;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+footer { /* rodapé simples */
+    margin-top: 20px;
+    padding: 10px;
+    font-size: 14px;
+    color: var(--text-color);
+    text-align: center;
+}
+
+footer a {
+    color: var(--text-color);
+    font-weight: bold;
+    text-decoration: underline; /* melhoria: deixa o link mais evidente */
+}
+
+/* =========================================================
+   RESPONSIVIDADE — ajustes para telas maiores
+========================================================= */
+@media (min-width: 768px) { /* tablets e desktops pequenos */
+  #container {
+    max-width: 600px;
+    gap: 30px;
+  }
+
+  ul li a {
+    font-size: 20px;
+    height: 60px;
+  }
+
+  p {
+    font-size: 26px;
+  }
+}
+
+@media (min-width: 1024px) { /* desktops maiores */
+  #container { 
+    max-width: 800px; /* aumenta o container principal */
+  }
+}
+/* =========================================================
+   ANIMAÇÃO
+========================================================= */
+
+@keyframes slide-in { /* animação para o botão de troca de tema */
+    from {
+        left: 0;
+    }
+    to {
+        left: 50%;
+    }
+}
+@keyframes
+slide-out {
+    from {
+        left: 50%;
+    }
+    to {
+        left: 0;
+    }
+}
+
+
+/* =========================================================
+   ANIMAÇÃO — GIRO DO PERFIL (MOEDA)
+========================================================= */
+
+/* prepara o box para animação 3D */
+#box {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* classe aplicada via JS */
+#box.flip-box {
+  animation: flipBox 0.8s ease-in-out;
+}
+
+
+
+
+
+/* keyframes do giro */
+@keyframes flipBox {
+  0% {
+    transform: rotateY(0deg);
+  }
+
+  50% {
+    transform: rotateY(90deg);
+  }
+
+  100% {
+    transform: rotateY(180deg);
+  }
+}
