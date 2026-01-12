@@ -6,12 +6,6 @@ Este projeto foi criado para fins de **estudo, prática e portfólio**, aplicand
 
 ---
 
-## 📸 Preview
-
-> Projeto focado em identidade visual, animações suaves e navegação intuitiva.
-
----
-
 ## 🚀 Funcionalidades
 
 * 📌 Navegação por âncoras (scroll automático para seções)
@@ -84,5 +78,8 @@ Todos os nomes, escudos e referências são utilizados apenas para fins educacio
 * LinkedIn: [Kelvin Augusto](https://www.linkedin.com/in/kelvin-augusto-dev)
 
 ---
+▶️Como rodar o projeto localmente
+Clonar o:
+git clone https://github.com/kelvin-dev23/Corinthians-fanpage-season2025
 
 ⭐ Se você gostou do projeto, deixe uma estrela no repositório!
