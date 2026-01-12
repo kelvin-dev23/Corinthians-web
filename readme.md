@@ -6,6 +6,10 @@ Este projeto foi criado para fins de **estudo, prática e portfólio**, aplicand
 
 ---
 
+🔗 Projeto online: https://kelvin-dev23.github.io/Corinthians-web
+
+---
+
 ## 🚀 Funcionalidades
 
 * 📌 Navegação por âncoras (scroll automático para seções)
@@ -80,6 +84,6 @@ Todos os nomes, escudos e referências são utilizados apenas para fins educacio
 ---
 ▶️Como rodar o projeto localmente
 Clonar o:
-git clone https://github.com/kelvin-dev23/Corinthians-fanpage-season2025
+git clone https://github.com/kelvin-dev23/Corinthians-web.git
 
 ⭐ Se você gostou do projeto, deixe uma estrela no repositório!
